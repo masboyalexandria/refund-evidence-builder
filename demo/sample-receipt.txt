@@ -1,0 +1,10 @@
+SAMPLE RECEIPT — FOR DEMONSTRATION ONLY, NOT A REAL PURCHASE
+
+Retailer: Target (example)
+Order: EXAMPLE-ORDER-0001
+Date: 2026-11-27
+Item: Instant Pot 6qt 9-in-1 Pressure Cooker Bundle
+Price paid: 139.99 USD
+
+This file exists so the demo can exercise the receipt-hashing path of
+refund-evidence-builder. It is not evidence of any real transaction.
