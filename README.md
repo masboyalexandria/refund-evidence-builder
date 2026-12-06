@@ -44,7 +44,9 @@ python3 refund_evidence.py verify --bundle bundle
 
 `verify` re-hashes the original input files and compares them against
 the hashes recorded in `bundle.json`, so tampered or swapped evidence is
-detected.
+detected. Input paths are recorded relative to the bundle directory, so
+a bundle still verifies after its folder is moved, as long as the
+inputs move with it.
 
 ## Inputs
 
@@ -52,10 +54,10 @@ detected.
 
 ```json
 {
-  "item_name": "Instant Pot 6qt 9-in-1 Pressure Cooker Bundle",
+  "item_name": "Keurig K-Elite Single-Serve K-Cup Pod Coffee Maker with Iced Coffee Setting - Brushed Slate",
   "retailer": "Target",
-  "purchase_date": "2026-11-27",
-  "price_paid": 139.99,
+  "purchase_date": "2026-11-30",
+  "price_paid": 209.99,
   "currency": "USD",
   "order_reference": "EXAMPLE-ORDER-0001",
   "receipt_file": "sample-receipt.txt"
@@ -70,9 +72,9 @@ bundle. If the path is given but the file is missing, the verdict is
 
 ```json
 {
-  "current_price": 69.99,
-  "source_url": "https://www.target.com/p/instant-pot-6qt-9-in-1-pressure-cooker-bundle/-/A-90571185",
-  "observed_at": "2026-12-03T04:26:00Z",
+  "current_price": 139.99,
+  "source_url": "https://www.target.com/p/keurig-k-elite-single-serve-k-cup-pod-coffee-maker-with-iced-coffee-setting-brushed-slate/-/A-53205836",
+  "observed_at": "2026-12-06T13:35:00Z",
   "currency": "USD"
 }
 ```
@@ -101,12 +103,14 @@ observed on or before the purchase date yields
 
 ## Demo
 
-`demo/` contains a complete run against live data fetched 2026-12-03:
-Target's real current price (69.99 USD) and regular price (139.99 USD)
-for an Instant Pot bundle, Target's real 14-day Price Match Guarantee,
-and an illustrative purchase at the regular price. Verdict: `ELIGIBLE`,
-potential recovery 70.00 USD. See `demo/DEMO-NOTES.md` for exactly what
-is real and what is example.
+`demo/` contains a complete run against live data fetched 2026-12-06:
+Target's real current price (139.99 USD, "Sale, save $70.00") and
+regular price (209.99 USD) for a Keurig K-Elite coffee maker, Target's
+real 14-day Price Match Guarantee, and an illustrative purchase at the
+regular price six days earlier. Verdict: `ELIGIBLE`, potential recovery
+70.00 USD (33.33%). See `demo/DEMO-NOTES.md` for exactly what is real
+and what is example — including that this run replaced a 2026-12-03
+demo whose sale had ended.
 
 ## Tests
 

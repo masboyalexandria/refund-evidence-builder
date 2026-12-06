@@ -28,12 +28,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 CHECKER_NAME = "refund-evidence-builder"
-CHECKER_VERSION = "0.1.0"
+CHECKER_VERSION = "0.1.1"
 
 VERDICT_ELIGIBLE = "ELIGIBLE"
 VERDICT_NOT_ELIGIBLE = "NOT_ELIGIBLE"
@@ -385,6 +386,14 @@ def build_bundle(purchase_path: Path, price_path: Path, policy_path: Path,
     computed = compute(purchase, price, policy, receipt_exists)
     generated_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
+    out_resolved = out_dir.resolve()
+
+    def recorded_path(path: Path) -> str:
+        # Paths are recorded relative to the bundle directory so a bundle
+        # still verifies after the whole folder is moved or unzipped
+        # elsewhere, as long as the inputs move with it.
+        return os.path.relpath(path.resolve(), out_resolved)
+
     bundle = {
         "checker": {"name": CHECKER_NAME, "version": CHECKER_VERSION},
         "generated_at": generated_at,
@@ -397,9 +406,9 @@ def build_bundle(purchase_path: Path, price_path: Path, policy_path: Path,
             "policy": policy_raw_data,
         },
         "input_files": {
-            "purchase": {"path": str(purchase_path), "sha256": hashes["purchase"]},
-            "price_evidence": {"path": str(price_path), "sha256": hashes["price"]},
-            "policy": {"path": str(policy_path), "sha256": hashes["policy"]},
+            "purchase": {"path": recorded_path(purchase_path), "sha256": hashes["purchase"]},
+            "price_evidence": {"path": recorded_path(price_path), "sha256": hashes["price"]},
+            "policy": {"path": recorded_path(policy_path), "sha256": hashes["policy"]},
         },
         "computed": {
             "days_since_purchase": computed["days_since_purchase"],
@@ -411,7 +420,7 @@ def build_bundle(purchase_path: Path, price_path: Path, policy_path: Path,
     }
     if receipt_exists and receipt_resolved is not None:
         bundle["input_files"]["receipt_file"] = {
-            "path": str(receipt_resolved),
+            "path": recorded_path(receipt_resolved),
             "sha256": hashes["receipt_file"],
         }
 
@@ -434,6 +443,12 @@ def verify_bundle(bundle_dir: Path) -> list[str]:
     mismatches: list[str] = []
     for name, entry in bundle.get("input_files", {}).items():
         path = Path(entry["path"])
+        if not path.is_absolute():
+            # Recorded paths are relative to the bundle directory (older
+            # bundles recorded them relative to the working directory;
+            # fall back to that when the bundle-relative path is absent).
+            bundle_relative = (bundle_dir / path).resolve()
+            path = bundle_relative if bundle_relative.is_file() else path
         if not path.is_file():
             mismatches.append(f"{name}: file missing at recorded path {path}")
             continue

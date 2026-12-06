@@ -1,32 +1,32 @@
 {
   "checker": {
     "name": "refund-evidence-builder",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "computed": {
     "days_since_purchase": 6,
     "inside_window": true,
     "potential_recovery": 70.0,
     "price_difference": 70.0,
-    "price_drop_percentage": 50.0
+    "price_drop_percentage": 33.33
   },
-  "generated_at": "2026-12-03T04:26:37.874120Z",
+  "generated_at": "2026-12-06T13:37:28.447988Z",
   "input_files": {
     "policy": {
-      "path": "demo/policy.json",
+      "path": "../policy.json",
       "sha256": "d5a347d784da1215593f9c7fa9eacff98cae6108d27ee1fb37932799cf336dc0"
     },
     "price_evidence": {
-      "path": "demo/current_price.json",
-      "sha256": "66c702a16f2c1f9ccc5d2bd860dbf30a8ced33677dc66de47f9f6f3c1f85cd0a"
+      "path": "../current_price.json",
+      "sha256": "d383b08fd67e7db14f8645567b793cb1a3e385269dec9d3051bb1cc5b71a5767"
     },
     "purchase": {
-      "path": "demo/purchase.json",
-      "sha256": "fa5a0ed6e9a6e372a5df58ccf6864e01aa6e0e860caa3842254f40293e063429"
+      "path": "../purchase.json",
+      "sha256": "b21a4987932c599d65df56dcc124fd1a610369a786cc8615b0df60640fe84603"
     },
     "receipt_file": {
-      "path": "/home/hatch/workspace/refund-evidence/demo/sample-receipt.txt",
-      "sha256": "f6c54b748766f1ff2c3d24c0e439115acc15b7aaf1ea49071cf3df382b9153dd"
+      "path": "../sample-receipt.txt",
+      "sha256": "1710d101ccac22eb5fa81c05a0d996c1f84edba112b01e816837ed422cf09449"
     }
   },
   "inputs": {
@@ -36,22 +36,22 @@
     },
     "price_evidence": {
       "currency": "USD",
-      "current_price": 69.99,
-      "observed_at": "2026-12-03T04:26:00Z",
-      "source_url": "https://www.target.com/p/instant-pot-6qt-9-in-1-pressure-cooker-bundle/-/A-90571185"
+      "current_price": 139.99,
+      "observed_at": "2026-12-06T13:35:00Z",
+      "source_url": "https://www.target.com/p/keurig-k-elite-single-serve-k-cup-pod-coffee-maker-with-iced-coffee-setting-brushed-slate/-/A-53205836"
     },
     "purchase": {
       "currency": "USD",
-      "item_name": "Instant Pot 6qt 9-in-1 Pressure Cooker Bundle: Exclusive Bonus Silicone Pan with Lid, Rice & Multi Cooker, Stainless Steel",
+      "item_name": "Keurig K-Elite Single-Serve K-Cup Pod Coffee Maker with Iced Coffee Setting - Brushed Slate: 75 oz Capacity, Electric, Dishwasher-Safe Parts",
       "order_reference": "EXAMPLE-ORDER-0001",
-      "price_paid": 139.99,
-      "purchase_date": "2026-11-27",
+      "price_paid": 209.99,
+      "purchase_date": "2026-11-30",
       "receipt_file": "sample-receipt.txt",
       "retailer": "Target"
     }
   },
   "reasons": [
-    "Inside the 14-day window (6 days since purchase) and the price dropped by 70.00 USD (50.00%)."
+    "Inside the 14-day window (6 days since purchase) and the price dropped by 70.00 USD (33.33%)."
   ],
   "rules": [
     "INSUFFICIENT_EVIDENCE if the receipt file path is given but the file does not exist (evidence claimed but absent).",
